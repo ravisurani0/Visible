@@ -27,6 +27,16 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {
+      console.warn('Theme preference could not be loaded.', error);
+    }
+  </script>
   <link href="assets/css/main.css" rel="stylesheet">
 
 </head>
@@ -284,7 +294,8 @@
       <div class="container section-title" data-aos="fade-up">
         <span class="description-title">What We Do</span>
         <h2>Our Services</h2>
-        <p>Practical, efficient, and reliable technical solutions for your business.</p>
+        <p>Practical, efficient, and reliable technical solutions for your business.</p><br>
+        <p>Click a service to explore details and related project references.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -292,7 +303,7 @@
         <div class="row g-4">
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="service-card">
-              <div class="service-card-inner ">
+              <a class="service-card-inner service-card-link" href="website-maintenance.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-tools"></i>
@@ -300,12 +311,13 @@
                   <h3 class="ml-2 align-content-center ">Website Maintenance</h3>
                 </div>
                 <p>Regular updates, backups, and security checks to keep your website running safely and smoothly.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="service-card">
-              <div class="service-card-inner">
+              <a class="service-card-inner service-card-link" href="bug-fixes-support.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-bug"></i>
@@ -313,12 +325,13 @@
                   <h3 class="ml-2 align-content-center ">Bug Fixes & Support</h3>
                 </div>
                 <p>Quick troubleshooting and resolution of issues on your existing platforms or applications.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="service-card">
-              <div class="service-card-inner">
+              <a class="service-card-inner service-card-link" href="custom-features.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-code-square"></i>
@@ -326,12 +339,13 @@
                   <h3 class="ml-2 align-content-center ">Custom Features</h3>
                 </div>
                 <p>Adding new functionality to your current software or website without a complete rebuild.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
             <div class="service-card">
-              <div class="service-card-inner">
+              <a class="service-card-inner service-card-link" href="api-integrations.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-arrow-left-right"></i>
@@ -339,12 +353,13 @@
                   <h3 class="ml-2 align-content-center ">API Integrations</h3>
                 </div>
                 <p>Connecting your favorite tools (CRM, Email, Payment Gateways) to work seamlessly together.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
             <div class="service-card">
-              <div class="service-card-inner">
+              <a class="service-card-inner service-card-link" href="legacy-system-support.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-hdd-network"></i>
@@ -352,12 +367,13 @@
                   <h3 class="ml-2 align-content-center ">Legacy System Support</h3>
                 </div>
                 <p>Maintaining and updating older software systems that are critical to your business operations.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
             <div class="service-card">
-              <div class="service-card-inner">
+              <a class="service-card-inner service-card-link" href="performance-optimization.html">
                 <div class="d-flex">
                   <div class="service-icon">
                     <i class="bi bi-speedometer2"></i>
@@ -365,7 +381,8 @@
                   <h3 class="ml-2 align-content-center ">Performance Optimization</h3>
                 </div>
                 <p>Improving the speed and responsiveness of your website or application for better user experience.</p>
-              </div>
+                <span class="service-card-more">Explore service <i class="bi bi-arrow-right"></i></span>
+              </a>
             </div>
           </div>
         </div>
@@ -1168,19 +1185,20 @@
             <li><a href="#hero">Home</a></li>
             <li><a href="#about">About us</a></li>
             <li><a href="#services">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <!-- <li><a href="terms-of-service.html">Terms of service</a></li>
+            <li><a href="privacy-policy.html">Privacy policy</a></li> -->
           </ul>
         </div>
 
         <div class="col-lg-3 col-md-3 footer-links">
           <h4>Our Services</h4>
           <ul>
-            <li><a>Website Maintenance</a></li>
-            <li><a>Bug Fixes</a></li>
-            <li><a>API Integrations</a></li>
-            <li><a>Legacy Support</a></li>
-            <li><a>Performance Optimization</a></li>
+            <li><a href="website-maintenance.html">Website Maintenance</a></li>
+            <li><a href="bug-fixes-support.html">Bug Fixes &amp; Support</a></li>
+            <li><a href="custom-features.html">Custom Features</a></li>
+            <li><a href="api-integrations.html">API Integrations</a></li>
+            <li><a href="legacy-system-support.html">Legacy System Support</a></li>
+            <li><a href="performance-optimization.html">Performance Optimization</a></li>
           </ul>
         </div>
 
@@ -1208,6 +1226,11 @@
     </div> -->
 
   </footer>
+
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"
+    title="Switch to dark mode">
+    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+  </button>
 
   <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i

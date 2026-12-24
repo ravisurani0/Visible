@@ -10,6 +10,35 @@
   "use strict";
 
   /**
+   * Theme toggle
+   */
+  const themeToggle = document.querySelector('.theme-toggle');
+  if (themeToggle) {
+    const themeIcon = themeToggle.querySelector('i');
+
+    function updateThemeToggle(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      themeToggle.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+      themeIcon.className = `bi ${isDark ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`;
+    }
+
+    updateThemeToggle(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateThemeToggle(nextTheme);
+      try {
+        localStorage.setItem('theme', nextTheme);
+      } catch (error) {
+        console.warn('Theme preference could not be saved.', error);
+      }
+    });
+  }
+
+  /**
    * Apply .scrolled class to the body as the page is scrolled down
    */
   function toggleScrolled() {
