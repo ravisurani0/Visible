@@ -187,6 +187,7 @@ html[data-theme="dark"] .hero {
 }
 
 .header {
+  --header-highlight-color: #A7D9FF;
   --background-color: rgba(255, 255, 255, 0);
   color: var(--default-color);
   background-color: var(--background-color);
@@ -223,7 +224,7 @@ html[data-theme="dark"] .hero {
 .header .btn-getstarted,
 .header .btn-getstarted:focus {
   color: var(--contrast-color);
-  background: #A7D9FF;
+  background: var(--header-highlight-color);
   font-size: 14px;
   padding: 8px 20px;
   margin: 0 0 0 30px;
@@ -347,6 +348,15 @@ html[data-theme="dark"] .hero {
   .navmenu .active,
   .navmenu .active:focus {
     color: var(--nav-hover-color);
+  }
+
+  .navmenu a.active,
+  .navmenu a.active:focus {
+    color: var(--contrast-color);
+    background-color: var(--header-highlight-color);
+    border-radius: 50px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 10px rgba(0, 80, 160, 0.2);
   }
 
   .navmenu .dropdown ul {
@@ -476,6 +486,15 @@ html[data-theme="dark"] .hero {
   .navmenu .active,
   .navmenu .active:focus {
     color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu a.active,
+  .navmenu a.active:focus {
+    color: var(--contrast-color);
+    background-color: var(--header-highlight-color);
+    border-radius: 50px;
+    margin: 2px 10px;
+    padding: 10px 15px;
   }
 
   .navmenu .active i,
@@ -1310,6 +1329,53 @@ html[data-theme="dark"] .hero .hero-content .title .highlight::after {
   color: color-mix(in srgb, var(--default-color), transparent 20%);
 }
 
+@media (max-width: 575px) {
+  .hero .hero-visual .image-wrapper .floating-element {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero .hero-visual .image-wrapper .experience-badge {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+    width: min(90%, 22rem);
+    min-width: 0;
+    padding: 0.75rem;
+    gap: 0.2rem;
+  }
+
+  .hero .hero-visual .image-wrapper .experience-badge .h3 {
+    font-size: clamp(0.8rem, 4vw, 1rem);
+    line-height: 1.1;
+  }
+
+  .hero .hero-visual .image-wrapper .experience-badge .years {
+    font-size: clamp(1rem, 5vw, 1.4rem);
+    line-height: 1.05;
+  }
+
+  .hero .hero-visual .client-counter {
+    top: 16px;
+    right: 12px;
+    width: min(65%, 16rem);
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero .hero-visual .client-counter .text {
+    font-size: 0.8rem;
+  }
+
+  .hero .hero-visual .client-counter h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}
+
 @keyframes float {
   0% {
     transform: translateY(0);
@@ -1327,12 +1393,32 @@ html[data-theme="dark"] .hero .hero-content .title .highlight::after {
 /*--------------------------------------------------------------
 # About Section
 --------------------------------------------------------------*/
+.about .section-title {
+  padding-inline: clamp(1.5rem, 4vw, 3rem);
+}
+
+.about .section-title h2 {
+  max-width: 32ch;
+  margin-inline: auto;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.about .section-title p {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
 .about .about-image-wrapper {
   position: relative;
   margin-bottom: 3rem;
+  margin-inline: 0.5rem;
 }
 
 .about .about-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
@@ -1342,7 +1428,7 @@ html[data-theme="dark"] .hero .hero-content .title .highlight::after {
   left: 0;
   right: 0;
   margin: 0 auto;
-  width: 90%;
+  width: min(90%, 34rem);
   background-color: var(--accent-color);
   padding: 1.5rem;
   border-radius: 12px;
@@ -1465,8 +1551,38 @@ html[data-theme="dark"] .hero .hero-content .title .highlight::after {
 }
 
 @media (max-width: 991px) {
+  .about .row.gy-5 {
+    --bs-gutter-y: 1.5rem;
+  }
+
+  .about .about-image-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
   .about .about-content {
-    margin-top: 3rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .about .about-image-wrapper .mission-card {
+    bottom: -1rem;
+    gap: 0.875rem;
+    padding: 1rem;
+  }
+
+  .about .about-image-wrapper .mission-card .mission-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .about .about-image-wrapper .mission-card .mission-content h4 {
+    font-size: 1.125rem;
+  }
+
+  .about .about-image-wrapper .mission-card .mission-content p {
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 }
 
@@ -5213,4 +5329,11 @@ html[data-theme="dark"] .features-alt .tab-content .content-box p.highlight {
 
 .mb-2rem {
   margin-bottom: 2rem !important;
+}
+
+@media (max-width: 767px) {
+  .container,
+  .container-fluid {
+    --bs-gutter-x: 2.5rem;
+  }
 }
